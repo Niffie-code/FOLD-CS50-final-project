@@ -1,4 +1,5 @@
 # FOLD - CS50 final project
+#### Video Demo:  <https://youtu.be/wjuJxroYXHs>
 
 Fold is a student workspace for organizing classwork and preparing files for submission. It grew out of a familiar frustration: finishing an assignment, then switching between sites to combine photos, reduce a file's size, and package everything for a course portal. Students can open Fold as guests and use all three file tools immediately. [Open Fold](https://fold-alpha-sage.vercel.app/)
 
@@ -34,4 +35,4 @@ For a quick local trial of the browser tools, run `python -m http.server 8000 --
 - `dist/vendor/` contains jsPDF, fflate, and the Phosphor icon sprite. Bundling these assets allows local file processing without a frontend build step.
 - `requirements.txt` lists Python dependencies, and `vercel.json` configures Flask deployment.
 
-Fold was developed as a CS50x final project with AI assistance from OpenAI Codex. Source comments identify that assistance.
+Fold was developed as a CS50x final project with AI assistance from OpenAI chatGPT.
