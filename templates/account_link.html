@@ -1,0 +1,4 @@
+<a class="account-chip" href="/account">
+  {% if uid %}<span class="avatar" aria-hidden="true">{{ session.email[:1]|upper }}</span> My account
+  {% else %}Sign in{% endif %}
+</a>

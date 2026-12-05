@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#211b20">
+  <title>{% if session.uid %}My account{% elif session.pending_email %}Verify email{% else %}Sign in{% endif %} · Fold</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="account-page">
+{% macro csrf() %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endmacro %}
+<nav class="auth-nav" aria-label="Workspace navigation">
+  <a class="brand" href="/"><b class="brandmark" aria-hidden="true">◩</b> Fold</a>
+  <a class="workspace-link" href="/workspace">Back to workspace</a>
+</nav>
+<main class="auth-layout">
+  <div class="desk-cover" aria-hidden="true">
+    <div class="art"><div class="orbit"></div><div class="folderback"></div><div class="sheet sheet2"></div><div class="sheet sheet1"><b>CLASS NOTES</b><hr><hr><hr><div class="chart"></div></div><div class="folderfront"><span>FOLD &nbsp; / &nbsp; ARCHIVE</span></div></div>
+  </div>
+  <section class="auth-content">
+    {% for message in get_flashed_messages() %}<p role="alert" class="auth-alert">{{ message }}</p>{% endfor %}
+    {% if session.uid %}
+      <span class="avatar profile-avatar" aria-hidden="true">{{ session.email[:1]|upper }}</span>
+      <h1>My account</h1>
+      <p>Signed in as <strong>{{ session.email }}</strong>.</p>
+      <p>Your classwork is saved in this browser under your account.</p>
+      <a href="/workspace" class="auth-primary">Open workspace</a>
+      <form action="/auth/logout" method="post">{{ csrf() }}<button class="auth-secondary"><svg class="ph-icon" aria-hidden="true" focusable="false"><use href="/assets/vendor/phosphor/regular.svg#sign-out"></use></svg> Sign out</button></form>
+    {% elif session.pending_email and not request.args.get('change') %}
+      <h1>Check your email</h1>
+      <p>Enter the code sent to <strong>{{ session.pending_email }}</strong>.</p>
+      <form method="post" action="/auth/verify">{{ csrf() }}
+        <label>Sign-in code<input name="code" class="otp" autocomplete="one-time-code" inputmode="numeric" autofocus required></label>
+        <button class="auth-primary"><svg class="ph-icon" aria-hidden="true" focusable="false"><use href="/assets/vendor/phosphor/regular.svg#shield-check"></use></svg> Verify email code</button>
+      </form>
+      <div class="auth-options"><form method="post" action="/auth/email">{{ csrf() }}
+        <input type="hidden" name="email" value="{{ session.pending_email }}"><button class="text-action">Resend code</button>
+      </form><a href="/account?change=1">Use another email</a></div>
+    {% else %}
+      <h1>Sign in to Fold</h1>
+      <p>Open your personal classwork library on this device.</p>
+      {% if google_enabled is sameas false %}
+        <p class="auth-alert">Google sign-in is currently unavailable.</p>
+      {% else %}
+        <form method="post" action="/auth/google">{{ csrf() }}<button class="auth-secondary"><svg class="ph-icon" aria-hidden="true" focusable="false"><use href="/assets/vendor/phosphor/regular.svg#google-logo"></use></svg> Continue with Google</button></form>
+        <div class="auth-divider">or use email</div>
+      {% endif %}
+      <form method="post" action="/auth/email">{{ csrf() }}
+        <label>Email address<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <button class="auth-primary"><svg class="ph-icon" aria-hidden="true" focusable="false"><use href="/assets/vendor/phosphor/regular.svg#envelope-simple"></use></svg> Send sign-in code</button>
+      </form>
+    {% endif %}
+  </section>
+</main></body></html>
